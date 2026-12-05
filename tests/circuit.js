@@ -7,6 +7,7 @@
        python3 -m http.server 8810
    Lancer depuis ce même dossier :
        node badminton-prof/tests/circuit.js
+   Sans serveur (aucun port ouvert) : node badminton-prof/tests/sans-serveur.js badminton-prof/tests/circuit.js
    Options : BASE=http://localhost:8810   COMMUN=chemin de mon-eps/atelier/ecran-de-cours/commun
    Sortie : une ligne OK / ÉCHEC par vérification ; code de sortie 1 s'il y a un échec.
    ===================================================================== */
@@ -60,7 +61,7 @@ const md5 = f => { try { return crypto.createHash('md5').update(fs.readFileSync(
   ok('Groupe créé et carnet chiffré', await E.evaluate(() => { const g = Object.values(ROOT.groupes)[0]; return !!(g && g.data && !g.clair); }));
   await E.evaluate(() => { const r = rec('e1', 9); r.etoile = { strat: 1, cont: 2, diff: 3, eng: 2, ana: 1, coach: 3, arb: 2 }; r.axes = ['strat', 'ana']; r.exos = [{ slot: 0, ex: '1', niv: 3, rq: '', obs: 'Professeur' }]; r.g15 = { duo: 'dégagés en diagonale', duel: '2 matchs en 5 points' }; touche(r); rendre(); });
   ok('Image et vidéo de l’exercice 1', await E.evaluate(() => !!document.querySelector('.illus img[src="img/ex1.jpg"]') && !!VID.ex['1']));
-  ok('Bandeau « vidéo à vérifier »', await E.locator('.vverif').count() > 0);
+  ok('Pas de message technique « vidéo à vérifier » aux élèves (v1.19)', await E.locator('.vverif').count() === 0);
   ok('Gestion des 15 min affichée en séance 9', await E.locator('[data-ch="g15"]').count() === 2);
   await E.evaluate(() => { S.tab = 'poule'; rendre(); });
   ok('Plus de bascule « rencontre de binômes »', await E.locator('[data-act="ptype"]').count() === 0);
