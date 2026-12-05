@@ -199,9 +199,9 @@ const famCl=k=>{const a=axe(k);return a?{AFL1:'a1',AFL2:'a2',AFL3:'a3'}[a.afl]:'
 function rendre(){
   const C=classes();
   $('#classes').innerHTML=C.length?`<label class="small">Classe <select id="selClasse">${C.map(c=>`<option${c===DB.classe?' selected':''}>${esc(c||'(sans classe)')}</option>`).join('')}</select></label>`:'';
-  const O=[['classes','Classes'],['import','Importer'],['appel','Appel'],['tournoi','Tournoi'],['pilotage','Pilotage'],['eleves','Élèves'],['note','Note'],['export','Exporter']];
+  const O=[['classes','Classes'],['import','Importer'],['appel','Appel'],['tournoi','Tournoi'],['or','Défis or'],['pilotage','Pilotage'],['eleves','Élèves'],['note','Note'],['export','Exporter']];
   $('#onglets').innerHTML=O.map(o=>`<button type="button" data-act="vue" data-v="${o[0]}" class="${DB.vue===o[0]?'ici':''}">${o[1]}</button>`).join('');
-  const V={note:()=>window.vNote?vNote():'',pilotage:()=>window.vPilotage?vPilotage():'',classes:vClasses,appel:vAppel,import:vImport,tournoi:vTournoi,eleves:vEleves,export:vExport,fiche:vFiche};
+  const V={or:()=>window.POP?POP.vue():'',note:()=>window.vNote?vNote():'',pilotage:()=>window.vPilotage?vPilotage():'',classes:vClasses,appel:vAppel,import:vImport,tournoi:vTournoi,eleves:vEleves,export:vExport,fiche:vFiche};
   $('#main').innerHTML=bandeauSauvegarde()+V[DB.vue]();
 }
 function vImport(){
