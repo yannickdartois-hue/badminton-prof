@@ -53,7 +53,7 @@ const md5 = f => { try { return crypto.createHash('md5').update(fs.readFileSync(
   ok('QR de démarrage', /^BDE[01]:/.test(qrClasse));
 
   /* ---------- 2. Élève : groupe, étoile, exercice, poule de 4 au temps, analyse, 15 min ---------- */
-  const E = await page(tab, ELEVE); await E.evaluate(() => localStorage.clear()); await E.reload(); await E.waitForTimeout(500);
+  const E = await page(tab, ELEVE); await E.evaluate(() => { localStorage.clear(); localStorage.setItem('badminton-eleves:decouverte', '1'); }); await E.reload();   /* 10/12/2026 : découverte guidée (eps-cours.js) déjà vue, sinon elle couvre l'écran au premier groupe */ await E.waitForTimeout(500);
   await E.evaluate(async t => { recevoirClasse(await TTQR.decoder(t)); }, qrClasse);
   await E.waitForTimeout(400); await E.evaluate(() => { fermer(); });
   await E.evaluate(async c => { await nouveauGroupe(c, '1234'); }, cl);
