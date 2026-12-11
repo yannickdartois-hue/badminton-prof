@@ -9,7 +9,7 @@ window.EPS_AIDE={appli:'Badminton · Outil prof',bouton:false,pied:'Toutes les d
 </ol>`},
 
 {t:'Démarrer (rentrée)',html:`<ol><li><b>Classes</b> : importez l’export Pronote de chaque classe (xlsx, xls, csv, ou liste collée) et collez le lien d’envoi du Nuage (« Demande de fichier »).</li><li><b>Toutes les classes d’un coup</b> : le fichier fait par la page « Mes classes » du portail mon-EPS. <b>Élève arrivé en cours d’année</b> : collez « NOM Prénom » avec le nom de la classe → « Ajouter ces élèves ». Classe déjà présente : l’appli demande toujours « Ajouter » ou « Remplacer la liste ». Ensuite, faites rescanner le QR de démarrage.</li>
-<li>Premier cours : affichez le <b>QR de démarrage</b> ; chaque groupe le scanne dans l’appli élève.</li>
+<li>Premier cours : affichez le <b>QR d’inscription</b> (bouton « 📋 Nouveau téléphone ? » sous le QR de démarrage) ; chaque groupe le scanne dans l’appli élève.</li>
 <li>Installez l’outil sur l’écran d’accueil de l’iPad et faites une <b>sauvegarde</b> après chaque import.</li></ol>`},
 {t:'Chaque séance',html:`<ul><li><b>Pilotage</b> → « Poules du jour » : 7 terrains, groupes de 4 ou 5, le 1er monte et le dernier descend. Format proposé : au temps en séances 1 à 3, en points ensuite, 4 min en séance 9. Un QR par terrain, à afficher ou imprimer.</li>
 <li><b>Importer</b> : scannez les QR à la suite, ou choisissez les fichiers .json / le .zip du Nuage. Réimporter ne crée pas de doublon.</li>
